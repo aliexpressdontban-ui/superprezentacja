@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eunice – Quo Vadis</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --gold:#c9a84c; --gold-l:#e8d5a3; --gold-p:#f5ecd3;
+  --cream:#faf6ee; --dark:#120e07; --dark2:#1c1509;
+  --muted:#6b5a3e; --rust:#8b3a1a; --border:rgba(201,168,76,.2);
+}
+
+html, body { height:100%; overflow:hidden; }
+
+body {
+  font-family:'Cormorant Garamond',serif;
+  background:var(--dark);
+  color:var(--cream);
+  display:flex;
+  flex-direction:column;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  height:44px;
+  background:rgba(18,14,7,.97);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  flex-shrink:0;
+}
+.topbar-left { font-family:'Cinzel',serif; font-size:10px; letter-spacing:3px; color:var(--muted); text-transform:uppercase; }
+.topbar-center { font-family:'Cinzel',serif; font-size:11px; letter-spacing:2px; color:var(--gold); }
+.topbar-right { display:flex; align-items:center; gap:6px; }
+.dot-nav { width:7px; height:7px; border-radius:50%; background:var(--muted); cursor:pointer; transition:background .25s, transform .25s; border:none; }
+.dot-nav.active { background:var(--gold); transform:scale(1.5); }
+
+/* ── MAIN LAYOUT ── */
+.layout { display:flex; flex:1; overflow:hidden; }
+
+/* ── SLIDE AREA ── */
+.stage { flex:1; position:relative; overflow:hidden; }
+
+.slide {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:52px 72px;
+  opacity:0; pointer-events:none;
+  transition:opacity .4s ease, transform .4s ease;
+  transform:translateX(50px);
+  overflow:hidden;
+}
+.slide::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 85% 15%, rgba(201,168,76,.07) 0%, transparent 55%),
+             radial-gradient(ellipse at 15% 85%, rgba(139,58,26,.06) 0%, transparent 55%);
+  pointer-events:none;
+}
+.slide.active { opacity:1; transform:translateX(0); pointer-events:all; }
+.slide.exit   { opacity:0; transform:translateX(-50px); }
+
+/* ── TYPOGRAPHY ── */
+.s-tag { font-family:'Cinzel',serif; font-size:9px; letter-spacing:5px; color:var(--rust); text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:12px; }
+.s-tag::after { content:''; display:block; width:40px; height:1px; background:var(--rust); }
+.s-title { font-family:'Cinzel',serif; font-size:clamp(30px,4.5vw,64px); font-weight:700; line-height:1; color:var(--gold); margin-bottom:10px; }
+.s-title em { display:block; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:300; font-size:.52em; color:var(--gold-l); letter-spacing:3px; margin-top:8px; }
+.s-sub { font-size:clamp(16px,2vw,22px); font-style:italic; font-weight:300; color:var(--gold-l); max-width:640px; line-height:1.6; margin-bottom:28px; }
+.btext { font-size:clamp(14px,1.5vw,18px); line-height:1.9; color:var(--gold-p); font-weight:300; max-width:760px; }
+.btext + .btext { margin-top:16px; }
+.divider { width:70px; height:1px; background:var(--gold); margin:22px 0; opacity:.5; }
+.pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+.pill { background:rgba(201,168,76,.08); border:1px solid rgba(201,168,76,.3); padding:5px 14px; font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; }
+
+.qblock { border-left:3px solid var(--gold); padding:20px 28px; background:rgba(201,168,76,.04); margin:20px 0; max-width:700px; position:relative; }
+.qblock::before { content:'"'; position:absolute; top:-8px; left:16px; font-size:50px; color:rgba(201,168,76,.14); font-family:Georgia,serif; line-height:1; }
+.qtext { font-size:clamp(15px,1.7vw,20px); font-style:italic; font-weight:300; color:var(--cream); line-height:1.65; margin-bottom:10px; }
+.qsrc { font-family:'Cinzel',serif; font-size:8px; letter-spacing:3px; color:var(--muted); text-transform:uppercase; }
+
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:start; max-width:1080px; }
+.three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; max-width:1080px; margin-top:24px; }
+.two-col-char { display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:980px; margin-top:24px; }
+
+.card { background:rgba(201,168,76,.04); border:1px solid var(--border); padding:24px 22px; position:relative; overflow:hidden; }
+.card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(to right, var(--gold), transparent); }
+.card-num { font-family:'Cinzel',serif; font-size:28px; color:rgba(201,168,76,.15); font-weight:700; line-height:1; margin-bottom:8px; }
+.card-lbl { font-family:'Cinzel',serif; font-size:9px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:8px; }
+.card-icon { font-size:20px; margin-bottom:8px; display:block; }
+.card-body { font-size:clamp(12px,1.2vw,15px); line-height:1.7; color:var(--gold-p); font-weight:300; }
+.card-ex { margin-top:10px; padding:10px 12px; background:rgba(0,0,0,.3); border-left:2px solid rgba(201,168,76,.4); font-size:clamp(11px,1.1vw,13px); font-style:italic; color:var(--muted); line-height:1.55; }
+
+.tl { position:relative; padding-left:26px; max-width:680px; }
+.tl::before { content:''; position:absolute; left:0; top:8px; bottom:8px; width:1px; background:linear-gradient(to bottom, var(--gold), transparent); }
+.tl-item { position:relative; margin-bottom:22px; }
+.tl-item::before { content:''; position:absolute; left:-32px; top:5px; width:10px; height:10px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px rgba(201,168,76,.4); }
+.tl-lbl { font-family:'Cinzel',serif; font-size:8px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:5px; }
+.tl-txt { font-size:clamp(13px,1.3vw,16px); line-height:1.65; color:var(--gold-p); font-weight:300; }
+
+.s-final { align-items:center; text-align:center; }
+.s-final .qblock { margin:0 auto; text-align:left; }
+
+/* ── BOTTOM NAV ── */
+.bottombar { height:56px; background:rgba(18,14,7,.97); border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 28px; flex-shrink:0; }
+.counter { font-family:'Cinzel',serif; font-size:11px; letter-spacing:2px; color:var(--muted); }
+.slide-name { font-family:'Cormorant Garamond',serif; font-size:14px; font-style:italic; color:var(--gold-l); }
+.nav-btns { display:flex; gap:10px; }
+.nbtn { background:rgba(201,168,76,.08); border:1px solid rgba(201,168,76,.3); color:var(--gold); width:40px; height:40px; cursor:pointer; font-size:18px; display:flex; align-items:center; justify-content:center; transition:background .2s; font-family:serif; }
+.nbtn:hover { background:rgba(201,168,76,.18); }
+.nbtn:disabled { opacity:.3; cursor:not-allowed; }
+
+/* ── AI PANEL ── */
+.ai-panel { width:340px; flex-shrink:0; border-left:1px solid var(--border); display:flex; flex-direction:column; background:rgba(10,8,4,.7); }
+.ai-header { padding:14px 18px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+.ai-avatar { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg, var(--gold), var(--rust)); display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; }
+.ai-name { font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; }
+.ai-status { font-size:11px; color:var(--muted); font-style:italic; }
+.ai-status.thinking { color:#f0c060; }
+.ai-messages { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; scroll-behavior:smooth; }
+.ai-messages::-webkit-scrollbar { width:3px; }
+.ai-messages::-webkit-scrollbar-thumb { background:var(--border); }
+.msg { display:flex; flex-direction:column; gap:4px; }
+.msg-role { font-family:'Cinzel',serif; font-size:8px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+.msg-body { font-size:13px; line-height:1.7; color:var(--gold-p); font-weight:300; background:rgba(201,168,76,.05); border-left:2px solid rgba(201,168,76,.25); padding:10px 12px; }
+.msg.user .msg-body { background:rgba(139,58,26,.1); border-left-color:var(--rust); color:var(--cream); }
+.msg.user .msg-role { color:var(--rust); }
+.typing-indicator { display:flex; gap:4px; padding:4px 0; }
+.typing-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); animation:typingPulse 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay:.2s; }
+.typing-dot:nth-child(3) { animation-delay:.4s; }
+.ai-actions { padding:8px 14px 0; }
+.read-btn { width:100%; background:rgba(201,168,76,.08); border:1px solid rgba(201,168,76,.3); color:var(--gold); padding:9px; cursor:pointer; font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; text-transform:uppercase; transition:background .2s; }
+.read-btn:hover { background:rgba(201,168,76,.18); }
+.read-btn:disabled { opacity:.4; cursor:not-allowed; }
+.ai-input-area { padding:10px 14px 12px; border-top:1px solid var(--border); display:flex; gap:8px; margin-top:8px; }
+.ai-input { flex:1; background:rgba(201,168,76,.06); border:1px solid var(--border); color:var(--cream); padding:8px 12px; font-family:'Cormorant Garamond',serif; font-size:14px; outline:none; resize:none; height:38px; line-height:1.4; }
+.ai-input:focus { border-color:rgba(201,168,76,.5); }
+.ai-input::placeholder { color:var(--muted); font-style:italic; }
+.ai-send { background:rgba(201,168,76,.12); border:1px solid rgba(201,168,76,.4); color:var(--gold); width:38px; height:38px; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; transition:background .2s; flex-shrink:0; }
+.ai-send:hover { background:rgba(201,168,76,.25); }
+
+.grain { position:fixed; inset:0; pointer-events:none; z-index:999; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); opacity:.35; }
+
+@keyframes typingPulse { 0%,80%,100%{transform:scale(1);opacity:.4;} 40%{transform:scale(1.3);opacity:1;} }
+
+@media(max-width:900px) { .ai-panel{width:260px;} .slide{padding:36px 36px;} .two-col,.three-col,.two-col-char{grid-template-columns:1fr;gap:16px;} }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="topbar">
+  <span class="topbar-left">Quo Vadis · Sienkiewicz</span>
+  <span class="topbar-center" id="top-title">Eunice</span>
+  <div class="topbar-right" id="dot-container"></div>
+</div>
+
+<div class="layout">
+  <div class="stage" id="stage">
+
+    <!-- 1 -->
+    <div class="slide active" data-title="Tytuł">
+      <p class="s-tag">Charakterystyka postaci</p>
+      <h1 class="s-title">EUNICE<em>Niewolnica · Kochanka · Bogini</em></h1>
+      <div class="divider"></div>
+      <p class="s-sub">Grecka niewolnica z Kos — jedna z najbardziej przejmujących postaci Sienkiewicza, której miłość przerosła wartość wolności.</p>
+      <div class="pills">
+        <span class="pill">Henryk Sienkiewicz</span><span class="pill">Quo Vadis</span><span class="pill">I wiek n.e.</span><span class="pill">Starożytny Rzym</span>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="slide" data-title="Kim była?">
+      <p class="s-tag">01 · Wstęp</p>
+      <h2 class="s-title" style="font-size:clamp(26px,3.8vw,50px);">Kim była Eunice?<em>Pochodzenie i rola</em></h2>
+      <div class="two-col">
+        <div>
+          <p class="btext">Eunice to grecka niewolnica z wyspy <strong style="color:var(--gold)">Kos</strong> na Morzu Egejskim. Sienkiewicz podkreśla jej greckie korzenie wielokrotnie — w scenie ostatniej uczty wspomina, że tancerki z Kos były <em>„rodaczkami Eunice"</em>.</p>
+          <p class="btext" style="margin-top:16px;">Pełniła funkcję <strong style="color:var(--gold)">vestiplicy</strong> — niewolnicy układającej szaty pana. Służyła w rezydencji <strong style="color:var(--gold)">Gajusza Petroniusza</strong>, arbitra elegancji, przyjaciela cesarza Nerona.</p>
+          <div class="pills" style="margin-top:20px;"><span class="pill">Greczynka z Kos</span><span class="pill">Vestiplica</span><span class="pill">Dom Petroniusza</span></div>
+        </div>
+        <div>
+          <p class="btext">Po raz pierwszy pojawia się niemal mimochodem — gdy Sienkiewicz opisuje dziewczęta układające togę Petroniusza.</p>
+          <div class="qblock" style="margin-top:16px;">
+            <p class="qtext">„...jedna, imieniem Eunice, skrycie go kochająca, patrzyła mu w oczy z pokorą i zachwytem."</p>
+            <p class="qsrc">Quo Vadis – pierwsze pojawienie Eunice</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="slide" data-title="Historia Eunice">
+      <p class="s-tag">01 · Wstęp</p>
+      <h2 class="s-title" style="font-size:clamp(26px,3.8vw,50px);">Historia Eunice<em>Najważniejsze momenty</em></h2>
+      <div class="tl" style="margin-top:10px;">
+        <div class="tl-item"><p class="tl-lbl">Pierwsze pojawienie</p><p class="tl-txt">Eunice układa togę Petroniusza i w milczeniu go kocha — jej uczucie niewidoczne dla świata.</p></div>
+        <div class="tl-item"><p class="tl-lbl">Scena buntu</p><p class="tl-txt">Petroniusz chce podarować ją Winicjuszowi. Eunice pada na kolana i błaga, by jej nie odsyłać. Woli codzienną chłostę niż rozstanie.</p></div>
+        <div class="tl-item"><p class="tl-lbl">Wyznanie</p><p class="tl-txt">Zapytana wprost o kochanka, szepce ze łzami: „Tak, panie" — i opada twarzą do jego stóp.</p></div>
+        <div class="tl-item"><p class="tl-lbl">Wyzwolenie</p><p class="tl-txt">Petroniusz wyzwala Eunice bez jej wiedzy. Ona, dowiedziawszy się, pyta przestraszona: „Czemu mi to mówisz, panie?"</p></div>
+        <div class="tl-item"><p class="tl-lbl">Śmierć</p><p class="tl-txt">Na uczcie pożegnalnej sama wyciąga ramię do lekarza i umiera razem z Petroniuszem.</p></div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="slide" data-title="Wygląd">
+      <p class="s-tag">02 · Rozwinięcie I</p>
+      <h2 class="s-title" style="font-size:clamp(26px,3.8vw,50px);">Wygląd zewnętrzny</h2>
+      <div class="three-col">
+        <div class="card"><div class="card-num">01</div><p class="card-lbl">Włosy</p><p class="card-body"><strong style="color:var(--gold-l)">Złote</strong> — epitet <em>„złotowłosa"</em> towarzyszy jej przez całą powieść. Symbolizuje greckość i piękno niemal boskie.</p></div>
+        <div class="card"><div class="card-num">02</div><p class="card-lbl">Oczy</p><p class="card-body"><strong style="color:var(--gold-l)">Błękitne</strong>, spokojne jak niebo, łzawe. Gdy wyznaje miłość, podnosi <em>„niebieskie, łzawe oczy"</em>.</p></div>
+        <div class="card"><div class="card-num">03</div><p class="card-lbl">Sylwetka</p><p class="card-body"><strong style="color:var(--gold-l)">Wysmukła</strong>, posągowa. Petroniusz porównuje ją do Praksytelesa — <em>„ciepłe, różowe i rozkochane ciało"</em>.</p></div>
+      </div>
+      <div class="qblock" style="margin-top:24px; max-width:900px;">
+        <p class="qtext">„Czy Praksyteles, czy Miron... stworzyli kiedyś cudniejsze linie? Czy na Paros lub w Pentelikonie istnieje podobny marmur, ciepły, różowy i rozkochany?"</p>
+        <p class="qsrc">Słowa Petroniusza o Eunice</p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="slide" data-title="Charakter – cz. 1">
+      <p class="s-tag">03 · Rozwinięcie II</p>
+      <h2 class="s-title" style="font-size:clamp(24px,3.5vw,44px);">Charakter postaci<em>Cechy – część pierwsza</em></h2>
+      <div class="two-col-char">
+        <div class="card"><span class="card-icon">♡</span><p class="card-lbl">Miłość bezwarunkowa</p><p class="card-body">Kocha Petroniusza od pierwszej chwili — skrycie, bez oczekiwania wzajemności. Uczucie czyste, wolne od próżności.</p><div class="card-ex">„Niechaj mnie każe chłostać codziennie, byle mnie nie wysyłał z domu."</div></div>
+        <div class="card"><span class="card-icon">⚖</span><p class="card-lbl">Pokora i godność</p><p class="card-body">Łączy uniżenie z wewnętrzną godnością. Nie jest służalcza z tchórzostwa — tylko z miłości.</p><div class="card-ex">Wyznaje miłość szeptem u jego stóp — wiedząc, że może zostać ukarana.</div></div>
+        <div class="card"><span class="card-icon">✦</span><p class="card-lbl">Czystość (Diana)</p><p class="card-body">Jako jedyna nie uczestniczy w rozwiązłości domu. Absolutnie wierna, choć uczucie długo nieodwzajemnione.</p><div class="card-ex">„Inne niewolnice śmieją się z niej i nazywają ją Dianą."</div></div>
+        <div class="card"><span class="card-icon">◈</span><p class="card-lbl">Odrzucenie wolności</p><p class="card-body">Gdy Petroniusz chce ją wyzwolić, odmawia. Wyzwolenie dokonuje się bez jej wiedzy.</p><div class="card-ex">„Wolałabym być twoją niewolnicą niż żoną cezara."</div></div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="slide" data-title="Charakter – cz. 2">
+      <p class="s-tag">03 · Rozwinięcie II</p>
+      <h2 class="s-title" style="font-size:clamp(24px,3.5vw,44px);">Charakter postaci<em>Cechy – część druga</em></h2>
+      <div class="two-col" style="align-items:start; gap:40px;">
+        <div>
+          <div class="card" style="margin-bottom:16px;"><span class="card-icon">☽</span><p class="card-lbl">Spokój w obliczu śmierci</p><p class="card-body">Gdy Petroniusz mówi <em>„Chcę umrzeć pogodnie"</em> — odpowiada: <em>„Słucham cię, panie."</em> Na uczcie ma <em>„dziwne światła w źrenicach, które można było za radość poczytać."</em></p></div>
+          <div class="card"><span class="card-icon">✧</span><p class="card-lbl">Heroizm i ofiara</p><p class="card-body">Sama wyciąga ramię do lekarza. Gest wzniosły i w pełni świadomy.</p><div class="card-ex">„Gdyby bogowie chcieli mi dać nieśmiertelność... poszłabym jeszcze za tobą."</div></div>
+        </div>
+        <div>
+          <p class="btext">Eunice jest symbolicznym <strong style="color:var(--gold)">przeciwieństwem Ligii</strong> — Ligia kocha duchowo i wyrzeka się; Eunice kocha totalnie i oddaje wszystko.</p>
+          <div class="qblock" style="margin-top:16px;">
+            <p class="qtext">„Kobieta piękna warta jest tyle złota, ile waży, ale kobieta, która przy tym kocha, nie ma wprost ceny."</p>
+            <p class="qsrc">Petroniusz do Winicjusza</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="slide" data-title="Scena śmierci">
+      <p class="s-tag">04 · Zakończenie</p>
+      <h2 class="s-title" style="font-size:clamp(26px,3.8vw,50px);">Scena śmierci<em>Kulminacja postaci</em></h2>
+      <div class="two-col" style="align-items:start; gap:48px;">
+        <div>
+          <div class="qblock"><p class="qtext">„Krew jej poczęła się zlewać i łączyć z jego krwią."</p><p class="qsrc">Quo Vadis – śmierć Eunice i Petroniusza</p></div>
+          <p class="btext" style="margin-top:16px;">Biesiadnicy patrzą na <em>„dwa białe ciała, podobne do cudnych posągów"</em> — i rozumieją, że ginie z nimi poezja i piękno ich świata.</p>
+        </div>
+        <div>
+          <p class="btext">Eunice nie ginie z rozpaczy. To jej własna, wolna i spokojna decyzja. Realizuje swój charakter do końca.</p>
+          <div class="qblock" style="margin-top:16px;">
+            <p class="qtext">„...razem z nimi ginie to, co jedynie jeszcze pozostało ich światu — jego poezja i piękność."</p>
+            <p class="qsrc">Komentarz narratora</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="slide s-final" data-title="Podsumowanie">
+      <p class="s-tag" style="justify-content:center;">05 · Podsumowanie</p>
+      <h2 class="s-title" style="font-size:clamp(28px,4.5vw,60px); text-align:center;">EUNICE<em>Postać symboliczna</em></h2>
+      <div class="divider" style="margin:16px auto;"></div>
+      <div class="qblock">
+        <p class="qtext" style="font-size:clamp(16px,1.9vw,22px);">„Tyś mnie naprawdę kochała, boska moja!"</p>
+        <p class="qsrc">Ostatnie słowa Petroniusza do Eunice</p>
+      </div>
+      <div class="pills" style="justify-content:center; margin-top:24px;">
+        <span class="pill">Miłość totalna</span><span class="pill">Wierność ponad wolność</span><span class="pill">Piękno greckie</span><span class="pill">Heroizm w śmierci</span>
+      </div>
+      <p style="font-family:'Cinzel',serif; font-size:9px; letter-spacing:4px; color:var(--muted); margin-top:28px; text-transform:uppercase;">Henryk Sienkiewicz · Quo Vadis</p>
+    </div>
+
+  </div><!-- end stage -->
+
+
+</div><!-- end layout -->
+
+<div class="bottombar">
+  <div style="display:flex;align-items:center;gap:16px;">
+    <span class="counter" id="counter">1 / 8</span>
+    <span class="slide-name" id="slide-name">Tytuł</span>
+  </div>
+  <div class="nav-btns">
+    <button class="nbtn" id="btn-prev" onclick="go(cur-1)" disabled>&#8592;</button>
+    <button class="nbtn" id="btn-next" onclick="go(cur+1)">&#8594;</button>
+  </div>
+</div>
+
+<script>
+const SLIDE_CONTENT = [
+  { title:"Tytuł", content:"Slajd tytułowy prezentacji o Eunice z Quo Vadis Sienkiewicza. Eunice to grecka niewolnica z Kos, kochanka Petroniusza. Jej miłość przerosła wartość wolności. Powieść dzieje się w I w. n.e. w Rzymie za Nerona." },
+  { title:"Kim była?", content:"Eunice to grecka niewolnica z wyspy Kos. Pełniła funkcję vestiplicy — układała szaty Petroniusza, arbitra elegancji i przyjaciela Nerona. Po raz pierwszy Sienkiewicz opisuje ją jako tę, która patrzyła na pana z pokorą i zachwytem, skrycie go kochając." },
+  { title:"Historia Eunice", content:"Oś czasu: 1) Układa togę Petroniusza, kocha skrycie. 2) Scena buntu — woła że woli chłostę niż odesłanie do Winicjusza. 3) Wyznanie — szepce ze łzami: Tak, panie i opada do jego stóp. 4) Wyzwolenie bez jej wiedzy — pyta przestraszona: Czemu mi to mówisz, panie? 5) Śmierć — sama wyciąga ramię do lekarza, umiera razem z Petroniuszem." },
+  { title:"Wygląd", content:"Eunice ma złote włosy — epitet złotowłosa towarzyszy jej przez całą powieść. Oczy błękitne, spokojne jak niebo. Sylwetka wysmukła i posągowa — Petroniusz porównuje ją do rzeźb Praksytelesa, pytając czy na Paros istnieje podobny marmur, ciepły, różowy i rozkochany. Ubrana zazwyczaj w białą draperię." },
+  { title:"Charakter cz.1", content:"Cztery pierwsze cechy Eunice: 1) Miłość bezwarunkowa — kocha bez oczekiwania wzajemności, woli chłostę niż rozstanie. 2) Pokora i godność — uniżona z miłości, nie z tchórzostwa. 3) Czystość (Diana) — jedyna nie uczestniczy w rozwiązłości, nazywają ją Dianą. 4) Odrzucenie wolności — mówi: Wolałabym być twoją niewolnicą niż żoną cezara." },
+  { title:"Charakter cz.2", content:"Kolejne cechy: 5) Spokój w obliczu śmierci — gdy Petroniusz mówi że chce umrzeć, odpowiada spokojnie: Słucham cię, panie; na uczcie ma dziwne światła w źrenicach jak radość. 6) Heroizm — sama wyciąga ramię do lekarza. Jest przeciwieństwem Ligii: Ligia kocha duchowo i wyrzeka się, Eunice kocha totalnie." },
+  { title:"Scena śmierci", content:"Podczas uczty pożegnalnej Petroniusz każe otworzyć sobie żyłę. Eunice mówi: Panie, czyś ty myślał, że ja cię opuszczę? Gdyby bogowie chcieli mi dać nieśmiertelność, poszłabym jeszcze za tobą. Wyciąga ramię, krew jej zlewa się z jego krwią. Biesiadnicy patrzą na dwa białe ciała podobne do posągów i rozumieją, że razem z nimi ginie poezja i piękność ich świata." },
+  { title:"Podsumowanie", content:"Eunice ucieleśnia antyczną miłość totalną. Jej ostatnie słowa to gotowość pójścia za ukochanym nawet gdyby miała nieśmiertelność. Ostatnie słowa Petroniusza: Tyś mnie naprawdę kochała, boska moja. Kluczowe cechy: miłość totalna, wierność ponad wolność, greckie piękno, heroizm w śmierci. Sienkiewicz czyni z niej symbol — jej miłości nie można kupić za wszystkie skarby Werresa." }
+];
+
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+let cur = 0, busy = false;
+
+const dotCont = document.getElementById('dot-container');
+slides.forEach((_,i) => {
+  const d = document.createElement('button');
+  d.className='dot-nav'+(i===0?' active':'');
+  d.onclick=()=>go(i);
+  dotCont.appendChild(d);
+});
+
+function go(n) {
+  if (busy||n<0||n>=total||n===cur) return;
+  busy=true;
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('exit');
+  const prev=cur; cur=n;
+  slides[cur].classList.add('active');
+  setTimeout(()=>{ slides[prev].classList.remove('exit'); busy=false; }, 440);
+  updateUI();
+}
+
+function updateUI() {
+  document.getElementById('counter').textContent=`${cur+1} / ${total}`;
+  document.getElementById('slide-name').textContent=slides[cur].dataset.title;
+  document.getElementById('top-title').textContent=slides[cur].dataset.title;
+  document.getElementById('btn-prev').disabled=cur===0;
+  document.getElementById('btn-next').disabled=cur===total-1;
+  document.querySelectorAll('.dot-nav').forEach((d,i)=>d.classList.toggle('active',i===cur));
+}
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight','ArrowDown',' '].includes(e.key)) { e.preventDefault(); go(cur+1); }
+  if (['ArrowLeft','ArrowUp'].includes(e.key)) { e.preventDefault(); go(cur-1); }
+});
+
+// ── AI ──
+let aiHistory=[], aiThinking=false;
+
+const SYSTEM=`Jesteś pomocnym asystentem pomagającym uczniowi zrozumieć postać Eunice z powieści Quo Vadis Henryka Sienkiewicza. Mówisz po polsku. Odpowiadasz zwięźle i konkretnie. Przy pytaniach ogólnych odwołuj się do treści powieści. Nie wymyślaj faktów spoza tekstu.`;
+
+function addMsg(role, html) {
+  const msgs=document.getElementById('ai-messages');
+  const d=document.createElement('div');
+  d.className='msg '+(role==='user'?'user':'');
+  d.innerHTML=`<span class="msg-role">${role==='user'?'Ty':'Asystent'}</span><div class="msg-body">${html}</div>`;
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs=document.getElementById('ai-messages');
+  const d=document.createElement('div');
+  d.id='typing'; d.className='msg';
+  d.innerHTML=`<span class="msg-role">Asystent</span><div class="msg-body"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function setStatus(txt,cls='') {
+  const s=document.getElementById('ai-status');
+  s.textContent=txt; s.className='ai-status '+cls;
+}
+
+async function callAI(userMsg) {
+  if (aiThinking) return;
+  aiThinking=true;
+  setStatus('Myślę...','thinking');
+  document.getElementById('read-btn').disabled=true;
+  aiHistory.push({role:'user',content:userMsg});
+  showTyping();
+  try {
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYSTEM,messages:aiHistory})
+    });
+    const data=await res.json();
+    const reply=data.content?.map(b=>b.text||'').join('')||'Przepraszam, coś poszło nie tak.';
+    aiHistory.push({role:'assistant',content:reply});
+    document.getElementById('typing')?.remove();
+    addMsg('assistant', reply.replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>'));
+  } catch(e) {
+    document.getElementById('typing')?.remove();
+    addMsg('assistant','Błąd połączenia. Spróbuj ponownie.');
+  }
+  setStatus('Gotowy');
+  document.getElementById('read-btn').disabled=false;
+  aiThinking=false;
+}
+
+function readCurrentSlide() {
+  const s=SLIDE_CONTENT[cur];
+  addMsg('user',`▶ Przeczytaj slajd: „${s.title}"`);
+  callAI(`Omów ten slajd prezentacji: "${s.title}". Treść: ${s.content}`);
+}
+
+function sendQuestion() {
+  const inp=document.getElementById('ai-input');
+  const txt=inp.value.trim();
+  if (!txt||aiThinking) return;
+  inp.value='';
+  addMsg('user',txt);
+  callAI(txt);
+}
+
+updateUI();
+</script>
+</body>
+</html>
